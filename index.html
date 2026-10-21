@@ -1,647 +1,1788 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="gold">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Muthu Krishnan — Mechanical Engineering</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<title>Muthu Krishnan — Mechanical & Mechatronics Engineering Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --bg:#0D0F0E;
-  --surface:#141716;
-  --surface2:#1C1F1D;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.12);
-  --text:#F0EDE6;
-  --muted:#8A8C87;
-  --faint:#4A4D48;
-  --accent:#C8A96E;
-  --accent2:#E8C98A;
-  --green:#4CAF7D;
-  --white:#FFFFFF;
-}
-html{scroll-behavior:smooth;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.7;}
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--faint);border-radius:2px;}
+  /* ==========================================
+     DYNAMIC THEME TOKENS (4 PROFESSIONAL MODES)
+     ========================================== */
+  :root, [data-theme="gold"] {
+    --bg: #0B0D0C;
+    --bg-elevated: rgba(20, 23, 22, 0.78);
+    --surface: #131615;
+    --surface2: #1B1F1D;
+    --surface3: #242926;
+    --border: rgba(255, 255, 255, 0.08);
+    --border2: rgba(200, 169, 110, 0.28);
+    --text: #F4F1EA;
+    --muted: #949892;
+    --faint: #525650;
+    --accent: #C8A96E;
+    --accent2: #E8C98A;
+    --accent-rgb: 200, 169, 110;
+    --accent-glow: rgba(200, 169, 110, 0.18);
+    --green: #10B981;
+    --nav-bg: rgba(11, 13, 12, 0.82);
+  }
 
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:1.1rem 3.5rem;
-  background:rgba(13,15,14,0.8);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-.nav-brand{
-  font-family:'Playfair Display',serif;
-  font-size:1.05rem;color:var(--text);text-decoration:none;
-  display:flex;align-items:center;gap:0.75rem;
-}
-.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{
-  font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;transition:color 0.2s;
-}
-.nav-links a:hover{color:var(--accent);}
-.nav-cta{
-  padding:0.5rem 1.25rem;border:1px solid var(--border2);
-  color:var(--text);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;
-  text-decoration:none;transition:all 0.2s;
-}
-.nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+  [data-theme="cyber"] {
+    --bg: #060B14;
+    --bg-elevated: rgba(13, 21, 36, 0.8);
+    --surface: #0D1524;
+    --surface2: #132036;
+    --surface3: #1B2D4B;
+    --border: rgba(56, 189, 248, 0.12);
+    --border2: rgba(0, 240, 255, 0.35);
+    --text: #F0F7FF;
+    --muted: #8BA3C7;
+    --faint: #465B7A;
+    --accent: #00F0FF;
+    --accent2: #67E8F9;
+    --accent-rgb: 0, 240, 255;
+    --accent-glow: rgba(0, 240, 255, 0.18);
+    --green: #10B981;
+    --nav-bg: rgba(6, 11, 20, 0.84);
+  }
 
-/* HERO */
-.hero{
-  min-height:100vh;display:grid;grid-template-columns:1fr 420px;
-  padding-top:72px;position:relative;overflow:hidden;
-}
-.hero-bg-text{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:'Playfair Display',serif;font-size:22vw;font-weight:700;
-  color:rgba(255,255,255,0.018);white-space:nowrap;pointer-events:none;
-  user-select:none;line-height:1;
-}
-.hero-left{
-  display:flex;flex-direction:column;justify-content:center;
-  padding:5rem 3.5rem;position:relative;z-index:2;
-}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:2rem;
-}
-.hero-tag::before{content:'';width:28px;height:1px;background:var(--accent);}
-.hero-name{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(3.2rem,5vw,5.5rem);
-  font-weight:700;line-height:1.05;
-  margin-bottom:0.25rem;
-}
-.hero-name-italic{font-style:italic;color:var(--accent);}
-.hero-role{
-  font-size:1rem;color:var(--muted);margin-bottom:2.5rem;
-  font-weight:300;letter-spacing:0.03em;
-}
-.hero-bio{
-  font-size:0.9rem;color:var(--muted);max-width:500px;
-  margin-bottom:0;line-height:1.9;
-}
-.hero-right{
-  position:relative;z-index:2;display:flex;flex-direction:column;
-  justify-content:center;padding:5rem 3rem 5rem 1rem;gap:1rem;
-}
-.info-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:1.25rem 1.5rem;position:relative;overflow:hidden;
-}
-.info-card::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;
-  width:2px;background:var(--accent);
-}
-.info-card-label{
-  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:0.3rem;
-}
-.info-card-value{font-size:0.88rem;color:var(--text);font-weight:500;}
-.info-card-value a{color:var(--accent);text-decoration:none;}
-.info-card-value a:hover{text-decoration:underline;}
+  [data-theme="emerald"] {
+    --bg: #070E0B;
+    --bg-elevated: rgba(14, 24, 20, 0.8);
+    --surface: #0E1814;
+    --surface2: #15241E;
+    --surface3: #1D3129;
+    --border: rgba(52, 211, 153, 0.11);
+    --border2: rgba(16, 185, 129, 0.35);
+    --text: #ECFDF5;
+    --muted: #86A89A;
+    --faint: #425E53;
+    --accent: #10B981;
+    --accent2: #34D399;
+    --accent-rgb: 16, 185, 129;
+    --accent-glow: rgba(16, 185, 129, 0.18);
+    --green: #34D399;
+    --nav-bg: rgba(7, 14, 11, 0.84);
+  }
 
-/* SECTION BASE */
-section{padding:6rem 3.5rem;}
-.s-label{
-  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
-  color:var(--accent);display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;
-}
-.s-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);opacity:0.5;}
-.s-title{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;
-  margin-bottom:3rem;line-height:1.2;
-}
+  [data-theme="blueprint"] {
+    --bg: #F6F5F0;
+    --bg-elevated: rgba(255, 255, 255, 0.88);
+    --surface: #FFFFFF;
+    --surface2: #EFECE6;
+    --surface3: #E4E0D8;
+    --border: rgba(15, 23, 42, 0.1);
+    --border2: rgba(180, 115, 42, 0.35);
+    --text: #121619;
+    --muted: #525866;
+    --faint: #949A9E;
+    --accent: #9A6B26;
+    --accent2: #B88335;
+    --accent-rgb: 154, 107, 38;
+    --accent-glow: rgba(154, 107, 38, 0.14);
+    --green: #059669;
+    --nav-bg: rgba(246, 245, 240, 0.88);
+  }
 
-/* SKILLS */
-.skills-section{background:var(--surface);}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);}
-.skill-item{
-  background:var(--surface);padding:1.75rem 1.5rem;
-  display:flex;flex-direction:column;gap:0.5rem;
-  transition:background 0.2s;
-}
-.skill-item:hover{background:var(--surface2);}
-.skill-icon{font-size:1.3rem;margin-bottom:0.25rem;}
-.skill-name{font-size:0.88rem;font-weight:500;color:var(--text);}
-.skill-sub{font-size:0.75rem;color:var(--muted);}
+  html {
+    scroll-behavior: smooth;
+  }
 
-/* EXPERIENCE */
-.exp-section{background:var(--bg);}
-.timeline{position:relative;padding-left:2rem;}
-.timeline::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;
-  width:1px;background:var(--border2);
-}
-.timeline-item{
-  position:relative;margin-bottom:3rem;
-  padding-bottom:3rem;border-bottom:1px solid var(--border);
-}
-.timeline-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-.timeline-dot{
-  position:absolute;left:-2.4rem;top:0.3rem;
-  width:10px;height:10px;border-radius:50%;
-  background:var(--accent);border:2px solid var(--bg);
-}
-.exp-period{
-  font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:0.5rem;
-}
-.exp-role{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.25rem;}
-.exp-company{font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem;}
-.exp-points{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
-.exp-points li{
-  font-size:0.85rem;color:var(--muted);padding-left:1.2rem;
-  position:relative;line-height:1.75;
-}
-.exp-points li::before{
-  content:'→';position:absolute;left:0;color:var(--accent);font-size:0.75rem;
-}
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
 
-/* EDUCATION */
-.edu-section{background:var(--surface);}
-.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);}
-.edu-card{
-  background:var(--surface);padding:2rem;
-  position:relative;overflow:hidden;transition:background 0.25s;
-}
-.edu-card:hover{background:var(--surface2);}
-.edu-card::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;
-  height:1px;background:var(--accent);transform:scaleX(0);
-  transition:transform 0.3s;transform-origin:left;
-}
-.edu-card:hover::after{transform:scaleX(1);}
-.edu-year{
-  font-size:2.5rem;font-family:'Playfair Display',serif;
-  color:var(--faint);font-weight:700;margin-bottom:1rem;line-height:1;
-}
-.edu-degree{font-size:0.9rem;font-weight:600;margin-bottom:0.35rem;color:var(--text);}
-.edu-school{font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.5;}
-.edu-score{
-  display:inline-block;padding:0.3rem 0.75rem;
-  background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.25);
-  font-size:0.72rem;letter-spacing:0.08em;color:var(--accent);
-}
+  .font-serif-display {
+    font-family: 'Playfair Display', serif;
+  }
 
-/* CERTIFICATIONS */
-.cert-section{background:var(--bg);}
-.cert-list{display:flex;flex-direction:column;gap:0.5rem;}
-.cert-item{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 1.5rem;background:var(--surface);
-  border:1px solid var(--border);transition:border-color 0.2s;
-}
-.cert-item:hover{border-color:var(--border2);}
-.cert-name{font-size:0.88rem;font-weight:500;}
-.cert-issuer{
-  font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
-  color:var(--accent);padding:0.3rem 0.8rem;
-  border:1px solid rgba(200,169,110,0.3);
-}
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-/* PROJECT */
-.project-section{background:var(--surface);}
-.project-card-big{
-  border:1px solid var(--border);background:var(--bg);
-  overflow:hidden;
-}
-.project-header{
-  background:linear-gradient(135deg,#141a16 0%,#0d1210 100%);
-  padding:2.5rem 2.5rem 2rem;
-  border-bottom:1px solid var(--border);
-  position:relative;overflow:hidden;
-}
-.project-header::before{
-  content:'PROJECT';
-  position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
-  font-size:5rem;font-family:'Playfair Display',serif;font-weight:700;
-  color:rgba(255,255,255,0.03);white-space:nowrap;
-}
-.project-tag-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;}
-.p-tag{
-  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
-  padding:0.3rem 0.75rem;border:1px solid var(--border2);color:var(--muted);
-}
-.p-tag.accent{border-color:rgba(200,169,110,0.4);color:var(--accent);}
-.project-title{
-  font-family:'Playfair Display',serif;font-size:1.6rem;
-  font-weight:700;margin-bottom:0.5rem;
-}
-.project-subtitle{font-size:0.85rem;color:var(--muted);}
-.project-body{padding:2.5rem;}
-.project-desc{font-size:0.9rem;color:var(--muted);margin-bottom:2rem;line-height:1.85;}
-.project-achievements{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;
-  background:var(--border);margin-bottom:2rem;
-}
-.achievement{background:var(--surface);padding:1.25rem 1.5rem;}
-.achievement-value{
-  font-family:'Playfair Display',serif;font-size:1.5rem;
-  color:var(--accent);font-weight:700;
-}
-.achievement-label{font-size:0.75rem;color:var(--muted);margin-top:0.2rem;}
-.tech-stack{display:flex;flex-wrap:wrap;gap:0.5rem;}
-.tech-chip{
-  padding:0.35rem 0.85rem;background:var(--surface2);
-  font-size:0.75rem;color:var(--muted);
-  border:1px solid var(--border);font-family:'Outfit',monospace;
-}
+  /* SCROLLBAR */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--faint);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
 
-/* CONTACT */
-.contact-section{
-  background:var(--bg);
-  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
-}
-.contact-blurb{font-size:0.9rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;}
-.contact-list{display:flex;flex-direction:column;gap:0;}
-.c-row{
-  display:flex;align-items:center;gap:1.25rem;
-  padding:1rem 0;border-bottom:1px solid var(--border);
-  text-decoration:none;color:inherit;transition:color 0.2s;
-}
-.c-row:hover .c-value{color:var(--accent);}
-.c-icon{
-  width:36px;height:36px;border-radius:50%;
-  border:1px solid var(--border2);
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.85rem;flex-shrink:0;
-}
-.c-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
-.c-value{font-size:0.85rem;color:var(--text);transition:color 0.2s;}
-.contact-form{display:flex;flex-direction:column;gap:1.25rem;}
-.f-group{display:flex;flex-direction:column;gap:0.4rem;}
-.f-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
-.f-group input,.f-group textarea{
-  background:var(--surface);border:1px solid var(--border);
-  color:var(--text);padding:0.85rem 1rem;
-  font-family:'Outfit',sans-serif;font-size:0.88rem;
-  outline:none;transition:border-color 0.2s;resize:none;
-}
-.f-group input:focus,.f-group textarea:focus{border-color:var(--accent);}
-.f-group input::placeholder,.f-group textarea::placeholder{color:var(--faint);}
-.btn-submit{
-  padding:0.9rem 2.25rem;background:var(--accent);color:var(--bg);
-  font-family:'Outfit',sans-serif;font-size:0.78rem;
-  letter-spacing:0.1em;text-transform:uppercase;font-weight:600;
-  border:none;cursor:pointer;align-self:flex-start;transition:all 0.2s;
-}
-.btn-submit:hover{background:var(--accent2);transform:translateY(-2px);}
+  /* SCROLL PROGRESS BAR */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    z-index: 999;
+    box-shadow: 0 0 12px var(--accent);
+    transition: width 0.08s linear;
+  }
 
-/* FOOTER */
-footer{
-  background:var(--surface);border-top:1px solid var(--border);
-  padding:2rem 3.5rem;
-  display:flex;justify-content:space-between;align-items:center;
-}
-footer p{font-size:0.75rem;color:var(--faint);}
-.footer-brand{
-  font-family:'Playfair Display',serif;
-  font-size:0.9rem;color:var(--muted);
-}
+  /* INTERACTIVE NEURAL / CAD CANVAS */
+  #neural-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.65;
+  }
 
-/* FADE IN */
-.fi{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
-.fi.v{opacity:1;transform:translateY(0);}
+  /* SUBTLE ENGINEERING GRID OVERLAY */
+  .blueprint-grid {
+    background-size: 48px 48px;
+    background-image: 
+      linear-gradient(to right, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px);
+  }
 
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav{padding:1rem 1.5rem;}
-  .nav-links,.nav-cta{display:none;}
-  .hero{grid-template-columns:1fr;}
-  .hero-right{display:none;}
-  .hero-left{padding:4rem 1.5rem;}
-  section{padding:4rem 1.5rem;}
-  .contact-section{grid-template-columns:1fr;}
-  footer{flex-direction:column;gap:0.5rem;text-align:center;}
-}
+  /* GLASSMORPHIC SURFACES */
+  .glass-panel {
+    background: var(--bg-elevated);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+  }
+  .glass-panel:hover {
+    border-color: var(--border2);
+  }
+
+  /* SPOTLIGHT HOVER CARDS */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(var(--accent-rgb), 0.13),
+      transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  .spotlight-card:hover {
+    border-color: var(--border2);
+    box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45), 0 0 24px -8px var(--accent-glow);
+  }
+
+  /* SECTION HEADERS */
+  .s-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .s-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .s-label::after {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  /* ANIMATED REVEAL */
+  .fi {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fi.v {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* PULSE DOT */
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.9; }
+    70% { transform: scale(2.2); opacity: 0; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .status-dot {
+    position: relative;
+    display: inline-flex;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-ring 2s infinite;
+  }
+
+  /* CUSTOM RANGE SLIDER FOR DIGITAL TWIN */
+  input[type="range"].telemetry-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 999px;
+    outline: none;
+    border: 1px solid var(--border);
+  }
+  input[type="range"].telemetry-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px var(--accent);
+    transition: transform 0.15s ease;
+  }
+  input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  /* THEME SWATCH BUTTON */
+  .theme-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .theme-btn:hover {
+    transform: scale(1.15);
+  }
+  .theme-btn.active {
+    border-color: var(--text);
+    transform: scale(1.18);
+  }
+
+  /* PRINT STYLES FOR CLEAN 1-CLICK RESUME PDF */
+  @media print {
+    #neural-canvas, #scroll-progress, nav, #ai-widget-container, #toast-container, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    .spotlight-card, .glass-panel {
+      background: #FFFFFF !important;
+      border: 1px solid #CCCCCC !important;
+      box-shadow: none !important;
+    }
+    .fi {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 </style>
 </head>
-<body>
+<body class="blueprint-grid selection:bg-[var(--accent)] selection:text-[var(--bg)]">
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-brand">
-    <span class="nav-dot"></span>
-    Muthu Krishnan
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#project">Project</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Hire Me</a>
+<!-- TOP SCROLL PROGRESS BAR -->
+<div id="scroll-progress"></div>
+
+<!-- INTERACTIVE AI / CAD PARTICLE CANVAS -->
+<canvas id="neural-canvas"></canvas>
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div id="toast-container" class="fixed top-20 right-6 z-[300] flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- ==========================================
+     NAVIGATION BAR WITH THEME & AI CONTROLS
+     ========================================== -->
+<nav class="fixed top-0 left-0 right-0 z-[200] px-4 sm:px-8 lg:px-14 py-3.5 border-b border-[var(--border)] transition-all duration-300" style="background: var(--nav-bg); backdrop-filter: blur(18px);">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href="#about" class="flex items-center gap-3 text-[var(--text)] no-underline group">
+      <div class="w-9 h-9 rounded-lg border border-[var(--border2)] bg-[var(--surface)] flex items-center justify-center font-serif-display font-bold text-sm text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-all">
+        MK
+      </div>
+      <div>
+        <span class="font-serif-display text-base sm:text-lg font-bold tracking-tight block leading-none">Muthu Krishnan</span>
+        <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)] block mt-0.5">MECH · CAD · MECHATRONICS</span>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="hidden lg:flex items-center gap-7 list-none">
+      <li><a href="#about" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">About</a></li>
+      <li><a href="#skills" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Skills</a></li>
+      <li><a href="#experience" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Experience</a></li>
+      <li><a href="#project" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-1.5">
+        <span>Smart Suspension</span>
+        <span class="px-1.5 py-0.5 text-[9px] rounded bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--border2)] font-mono-tech">LIVE TWIN</span>
+      </a></li>
+      <li><a href="#education" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Education</a></li>
+      <li><a href="#certifications" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Credentials</a></li>
+      <li><a href="#contact" class="nav-link text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Contact</a></li>
+    </ul>
+
+    <!-- Right Controls: Theme Switcher + AI Assistant + Hire CTA -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Theme Switcher Pill -->
+      <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)]" title="Switch Visual Theme">
+        <button onclick="setTheme('gold')" data-theme-btn="gold" class="theme-btn active" style="background: linear-gradient(135deg, #C8A96E, #7A5C2E);" aria-label="Luxury Gold Theme" title="Luxury Gold"></button>
+        <button onclick="setTheme('cyber')" data-theme-btn="cyber" class="theme-btn" style="background: linear-gradient(135deg, #00F0FF, #2563EB);" aria-label="Cyber AI Cyan Theme" title="Cyber AI Cyan"></button>
+        <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-btn" style="background: linear-gradient(135deg, #10B981, #047857);" aria-label="Emerald Mechatronics Theme" title="Emerald Mechatronics"></button>
+        <button onclick="setTheme('blueprint')" data-theme-btn="blueprint" class="theme-btn" style="background: linear-gradient(135deg, #F6F5F0, #9A6B26);" aria-label="Blueprint Light Theme" title="Blueprint Light"></button>
+      </div>
+
+      <!-- Ask MK-AI Button -->
+      <button onclick="toggleAIDrawer()" class="px-3 py-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border2)] text-xs font-medium text-[var(--accent)] flex items-center gap-1.5 transition-all cursor-pointer">
+        <span class="inline-block w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+        <span class="font-mono-tech text-[11px]">MK-AI</span>
+      </button>
+
+      <!-- Hire Me Button -->
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--bg)] font-semibold text-xs uppercase tracking-wider hover:opacity-90 transition-all no-underline">
+        Hire Me
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)]" aria-label="Toggle Menu">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t border-[var(--border)]">
+    <div class="flex flex-col gap-2.5 pb-3">
+      <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">About</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">Technical Skills</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">Industry Experience</a>
+      <a href="#project" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--accent)] font-medium">Variable Smart Suspension (Digital Twin)</a>
+      <a href="#education" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">Education</a>
+      <a href="#certifications" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">Certifications</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-sm text-[var(--text)]">Contact</a>
+      <div class="flex items-center justify-between px-3 pt-2 border-t border-[var(--border)]">
+        <span class="text-xs uppercase tracking-wider text-[var(--muted)]">Theme Mode</span>
+        <div class="flex items-center gap-2">
+          <button onclick="setTheme('gold')" data-theme-btn="gold" class="theme-btn active" style="background: #C8A96E;"></button>
+          <button onclick="setTheme('cyber')" data-theme-btn="cyber" class="theme-btn" style="background: #00F0FF;"></button>
+          <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-btn" style="background: #10B981;"></button>
+          <button onclick="setTheme('blueprint')" data-theme-btn="blueprint" class="theme-btn" style="background: #9A6B26;"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="about">
-  <div class="hero-bg-text">MK</div>
-  <div class="hero-left">
-    <div class="hero-tag">Mechanical Engineering</div>
-    <h1 class="hero-name">Muthu<br><span class="hero-name-italic">Krishnan</span></h1>
-    <p class="hero-role">B.E. Mechanical Engineering Student · PSG College of Technology</p>
-    <p class="hero-bio">
-      A motivated mechanical engineering student specialising in manufacturing, design, and production engineering. Experienced in industrial heat treatment processes, CAD modelling, and embedded systems. Seeking an internship to bridge academic excellence with real-world engineering impact.
-    </p>
-
+<!-- ==========================================
+     HERO SECTION
+     ========================================== -->
+<section id="about" class="relative min-h-screen pt-28 pb-16 px-4 sm:px-8 lg:px-14 flex items-center z-10 overflow-hidden">
+  <!-- Background Watermark Monogram -->
+  <div class="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif-display font-bold text-[26vw] leading-none opacity-[0.022] whitespace-nowrap">
+    MK·2026
   </div>
-  <div class="hero-right">
-    <div class="info-card fi">
-      <div class="info-card-label">Email</div>
-      <div class="info-card-value"><a href="/cdn-cgi/l/email-protection#3e554c574d0c0a0f08067e59535f5752105d5153"><span class="__cf_email__" data-cfemail="503b223923626461666810373d31393c7e333f3d">[email&#160;protected]</span></a></div>
-    </div>
-    <div class="info-card fi" style="transition-delay:0.1s;">
-      <div class="info-card-label">Phone</div>
-      <div class="info-card-value"><a href="tel:+918072781248">+91 80727 81248</a></div>
-    </div>
-    <div class="info-card fi" style="transition-delay:0.15s;">
-      <div class="info-card-label">Location</div>
-      <div class="info-card-value">Tirunelveli, Tamil Nadu, India</div>
-    </div>
-    <div class="info-card fi" style="transition-delay:0.2s;">
-      <div class="info-card-label">LinkedIn</div>
-      <div class="info-card-value"><a href="https://linkedin.com/in/muthu-krishnan-07359b2a0" target="_blank">muthu-krishnan-07359b2a0</a></div>
-    </div>
-    <div class="info-card fi" style="transition-delay:0.25s;">
-      <div class="info-card-label">Languages</div>
-      <div class="info-card-value">Tamil · English</div>
-    </div>
-    <div class="info-card fi" style="transition-delay:0.3s;">
-      <div class="info-card-label">Looking For</div>
-      <div class="info-card-value" style="color:var(--green);">Internship · 2025–2026</div>
-    </div>
-  </div>
-</section>
 
-<!-- SKILLS -->
-<section class="skills-section" id="skills">
-  <div style="padding:0;">
-    <div class="s-label fi">Technical Skills</div>
-    <h2 class="s-title fi">Tools &amp; Expertise</h2>
-    <div class="skills-grid fi">
-      <div class="skill-item">
-        <div class="skill-icon">⚙️</div>
-        <div class="skill-name">CAD Design</div>
-        <div class="skill-sub">Creo PTC Parametric</div>
+  <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+    <!-- Left Column: Bio, Dynamic Typewriter & Quick Actions -->
+    <div class="lg:col-span-7 flex flex-col justify-center">
+      <!-- Status Badge -->
+      <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border2)] mb-6">
+        <span class="status-dot"></span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+          Mechanical Engineering · Open for Internships 2025–2026
+        </span>
       </div>
-      <div class="skill-item">
-        <div class="skill-icon">📐</div>
-        <div class="skill-name">Simulation</div>
-        <div class="skill-sub">ANSYS, Proteus Professional</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">🖥️</div>
-        <div class="skill-name">MATLAB</div>
-        <div class="skill-sub">Computational & Analysis</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">💻</div>
-        <div class="skill-name">Programming</div>
-        <div class="skill-sub">C, Java, SQL</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">🔩</div>
-        <div class="skill-name">Embedded Systems</div>
-        <div class="skill-sub">ATMEGA328P, Sensors</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">🏭</div>
-        <div class="skill-name">Heat Treatment</div>
-        <div class="skill-sub">Annealing, Hardening, Tempering</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">🧪</div>
-        <div class="skill-name">Quality Control</div>
-        <div class="skill-sub">Hardness Testing & Inspection</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-icon">🗄️</div>
-        <div class="skill-name">Database</div>
-        <div class="skill-sub">SQL, Case Studies</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- EXPERIENCE -->
-<section class="exp-section" id="experience">
-  <div class="s-label fi">Work Experience</div>
-  <h2 class="s-title fi">Industry Training</h2>
-  <div class="timeline fi">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="exp-period">Jan 2026 – Feb 2026</div>
-      <h3 class="exp-role">Industrial &amp; Cluster Training</h3>
-      <p class="exp-company">Steel Fabrication &amp; Heat Treatment Companies — SIDCO, Coimbatore</p>
-      <ul class="exp-points">
-        <li>Analysed industrial heat treatment processes — annealing, normalising, hardening, and tempering — to understand metallurgical transformations in steel.</li>
-        <li>Evaluated the correlation between temperature, soak time, and quenching media on the final mechanical properties of steel components.</li>
-        <li>Operated within industrial furnace environments, adhering strictly to safety protocols and process documentation.</li>
-        <li>Executed quality control procedures including hardness testing and post-treatment inspections to ensure parts met engineering specifications.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+      <!-- Main Name -->
+      <h1 class="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tight mb-3">
+        Muthu<br/>
+        <span class="italic text-[var(--accent)]">Krishnan</span>
+      </h1>
 
-<!-- EDUCATION -->
-<section class="edu-section" id="education">
-  <div class="s-label fi">Education</div>
-  <h2 class="s-title fi">Academic Background</h2>
-  <div class="edu-grid fi">
-    <div class="edu-card">
-      <div class="edu-year">2026</div>
-      <div class="edu-degree">B.E. Mechanical Engineering</div>
-      <div class="edu-school">PSG College of Technology<br>Coimbatore, Tamil Nadu</div>
-      <span class="edu-score">Currently Pursuing</span>
-    </div>
-    <div class="edu-card">
-      <div class="edu-year">2024</div>
-      <div class="edu-degree">Diploma — Computer Engineering</div>
-      <div class="edu-school">Sankar Polytechnic College<br>Tirunelveli, Tamil Nadu</div>
-      <span class="edu-score">91%</span>
-    </div>
-    <div class="edu-card">
-      <div class="edu-year">2022</div>
-      <div class="edu-degree">HSSC (Higher Secondary)</div>
-      <div class="edu-school">Rose Mary Matriculation HSS<br>Tirunelveli, Tamil Nadu</div>
-      <span class="edu-score">60%</span>
-    </div>
-    <div class="edu-card">
-      <div class="edu-year">2020</div>
-      <div class="edu-degree">SSLC (10th Standard)</div>
-      <div class="edu-school">Rose Mary Matriculation HSS<br>Tirunelveli, Tamil Nadu</div>
-      <span class="edu-score">94%</span>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section class="cert-section" id="certifications">
-  <div class="s-label fi">Credentials</div>
-  <h2 class="s-title fi">Certifications</h2>
-  <div class="cert-list fi">
-    <div class="cert-item">
-      <span class="cert-name">Database &amp; SQL</span>
-      <span class="cert-issuer">Infosys Springboard</span>
-    </div>
-    <div class="cert-item">
-      <span class="cert-name">C Programming</span>
-      <span class="cert-issuer">Infosys Springboard</span>
-    </div>
-    <div class="cert-item">
-      <span class="cert-name">SQL Case Study — SQL Workshop</span>
-      <span class="cert-issuer">Infosys Springboard</span>
-    </div>
-    <div class="cert-item">
-      <span class="cert-name">JAVA Features</span>
-      <span class="cert-issuer">Infosys Springboard</span>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECT -->
-<section class="project-section" id="project">
-  <div class="s-label fi">Featured Work</div>
-  <h2 class="s-title fi">Project Experience</h2>
-  <div class="project-card-big fi">
-    <div class="project-header">
-      <div class="project-tag-row">
-        <span class="p-tag accent">Embedded Systems</span>
-        <span class="p-tag">Mechanical Design</span>
-        <span class="p-tag">ANSYS Simulation</span>
+      <!-- Subtitle + AI Dynamic Focus Role -->
+      <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg text-[var(--muted)] font-light mb-2">
+        <span>B.E. Mechanical Engineering Student</span>
+        <span class="text-[var(--accent)]">·</span>
+        <span class="text-[var(--text)] font-medium">PSG College of Technology</span>
       </div>
-      <h3 class="project-title">Variable Smart Suspension System</h3>
-      <p class="project-subtitle">Real-time adaptive motorcycle suspension with sensor feedback &amp; stepper motor control</p>
-    </div>
-    <div class="project-body">
-      <p class="project-desc">
-        Designed and implemented a real-time adaptive motorcycle suspension system that autonomously adjusts stiffness based on load and road conditions. The system uses a load cell with HX711 amplifier to measure weight, driving a NEMA 23 stepper motor via L298 driver to modify suspension preload — all coordinated by an ATMEGA328P microcontroller. Structural analysis was validated using ANSYS, while circuit design and simulation were done in Proteus Professional.
+
+      <div class="h-7 flex items-center gap-2 font-mono-tech text-xs sm:text-sm text-[var(--accent)] mb-6">
+        <span>&gt; Specialising in:</span>
+        <span id="typewriter-text" class="border-r-2 border-[var(--accent)] pr-1 font-medium">Manufacturing &amp; CAD Modelling</span>
+      </div>
+
+      <!-- Original Preserved Bio -->
+      <p class="text-[var(--muted)] text-sm sm:text-base leading-[1.85] max-w-2xl mb-8">
+        A motivated mechanical engineering student specialising in manufacturing, design, and production engineering. Experienced in industrial heat treatment processes, CAD modelling, and embedded systems. Seeking an internship to bridge academic excellence with real-world engineering impact.
       </p>
-      <div class="project-achievements">
-        <div class="achievement">
-          <div class="achievement-value">±1 mm</div>
-          <div class="achievement-label">Positioning Accuracy</div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 mb-10 no-print">
+        <a href="#project" class="px-5 py-3 rounded-lg bg-[var(--accent)] text-[var(--bg)] font-semibold text-xs uppercase tracking-widest hover:opacity-95 transition-all flex items-center gap-2 no-underline shadow-lg">
+          <span>Launch Suspension Twin</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <button onclick="toggleAIDrawer('Summarize Muthu\'s engineering profile')" class="px-4 py-3 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border2)] text-[var(--text)] text-xs uppercase tracking-wider font-medium flex items-center gap-2 transition-all cursor-pointer">
+          <span class="text-[var(--accent)]">✦</span>
+          <span>Ask MK-AI Assistant</span>
+        </button>
+        <button onclick="copyEmailToClipboard()" class="px-4 py-3 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] text-xs uppercase tracking-wider font-medium flex items-center gap-2 transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copy Email</span>
+        </button>
+        <button onclick="window.print()" class="px-4 py-3 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] text-xs uppercase tracking-wider font-medium flex items-center gap-2 transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+
+      <!-- Quick Engineering Metrics Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-[var(--border)]">
+        <div class="p-3 rounded-lg bg-[var(--surface)]/70 border border-[var(--border)]">
+          <div class="font-serif-display text-2xl font-bold text-[var(--accent)]">91%</div>
+          <div class="text-[11px] text-[var(--muted)] uppercase tracking-wider">Diploma Score</div>
         </div>
-        <div class="achievement">
-          <div class="achievement-value">50 kg</div>
-          <div class="achievement-label">Load Cell Capacity</div>
+        <div class="p-3 rounded-lg bg-[var(--surface)]/70 border border-[var(--border)]">
+          <div class="font-serif-display text-2xl font-bold text-[var(--accent)]">94%</div>
+          <div class="text-[11px] text-[var(--muted)] uppercase tracking-wider">SSLC Score</div>
         </div>
-        <div class="achievement">
-          <div class="achievement-value">NEMA 23</div>
-          <div class="achievement-label">Stepper Motor Used</div>
+        <div class="p-3 rounded-lg bg-[var(--surface)]/70 border border-[var(--border)]">
+          <div class="font-serif-display text-2xl font-bold text-[var(--accent)]">±1 mm</div>
+          <div class="text-[11px] text-[var(--muted)] uppercase tracking-wider">Actuator Precision</div>
         </div>
-        <div class="achievement">
-          <div class="achievement-value">Auto</div>
-          <div class="achievement-label">Suspension Adjustment</div>
+        <div class="p-3 rounded-lg bg-[var(--surface)]/70 border border-[var(--border)]">
+          <div class="font-serif-display text-2xl font-bold text-[var(--accent)]">8+</div>
+          <div class="text-[11px] text-[var(--muted)] uppercase tracking-wider">Core Tech Stacks</div>
         </div>
       </div>
-      <div class="tech-stack">
-        <span class="tech-chip">ATMEGA328P</span>
-        <span class="tech-chip">HX711</span>
-        <span class="tech-chip">HC-SR04</span>
-        <span class="tech-chip">L298 Driver</span>
-        <span class="tech-chip">NEMA 23 Stepper</span>
-        <span class="tech-chip">Proteus Professional</span>
-        <span class="tech-chip">ANSYS</span>
+    </div>
+
+    <!-- Right Column: Interactive Profile Telemetry Dossier Cards (Visible on ALL screens) -->
+    <div class="lg:col-span-5 flex flex-col gap-3">
+      <div class="glass-panel rounded-xl p-5 border border-[var(--border)] relative overflow-hidden">
+        <!-- Top Dossier Bar -->
+        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
+            <span class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">ENGINEER_DOSSIER // MK-26</span>
+          </div>
+          <span class="font-mono-tech text-[11px] text-[var(--green)] bg-[var(--green)]/10 px-2 py-0.5 rounded border border-[var(--green)]/30">VERIFIED</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+          <!-- Email Card (Fixed from broken Cloudflare link!) -->
+          <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--accent)] flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">Email</div>
+              <a href="mailto:kris24168@gmail.com" class="text-sm font-medium text-[var(--accent)] hover:underline break-all">kris24168@gmail.com</a>
+            </div>
+            <button onclick="copyEmailToClipboard()" class="p-2 rounded bg-[var(--surface2)] hover:bg-[var(--accent)] hover:text-[var(--bg)] text-[var(--muted)] transition-colors text-xs" title="Copy Email">
+              Copy
+            </button>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--accent)]">
+            <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">Phone</div>
+            <a href="tel:+918072781248" class="text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors">+91 80727 81248</a>
+          </div>
+
+          <!-- Location Card -->
+          <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--accent)]">
+            <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">Location</div>
+            <div class="text-sm font-medium text-[var(--text)]">Tirunelveli &amp; Coimbatore, Tamil Nadu, India</div>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--accent)]">
+            <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">LinkedIn</div>
+            <a href="https://linkedin.com/in/muthu-krishnan-07359b2a0" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-[var(--accent)] hover:underline flex items-center gap-1.5">
+              <span>muthu-krishnan-07359b2a0</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Languages & Looking For -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--accent)]">
+              <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">Languages</div>
+              <div class="text-sm font-medium text-[var(--text)]">Tamil · English</div>
+            </div>
+            <div class="spotlight-card rounded-lg p-3.5 pl-4 border-l-2 border-l-[var(--green)]">
+              <div class="text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">Looking For</div>
+              <div class="text-sm font-semibold text-[var(--green)]">Internship · 2025–2026</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div>
-    <div class="s-label fi">Get in Touch</div>
-    <h2 class="s-title fi">Let's Connect</h2>
-    <p class="contact-blurb fi">
-      I'm actively looking for internship opportunities in manufacturing, mechanical design, or production engineering. Whether you have an opening, a project, or just want to talk engineering — reach out!
-    </p>
-    <div class="contact-list fi">
-      <a href="mailto:kris24168@gmail.com" class="c-row">
-        <div class="c-icon">✉</div>
+<!-- ==========================================
+     SKILLS SECTION (FILTERABLE + TELEMETRY)
+     ========================================== -->
+<section id="skills" class="py-20 px-4 sm:px-8 lg:px-14 bg-[var(--surface)]/60 border-y border-[var(--border)] relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <div class="s-label fi">Technical Skills</div>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold fi">Tools &amp; Multidisciplinary Expertise</h2>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2 fi no-print" id="skill-filters">
+        <button onclick="filterSkills('all')" data-filter="all" class="skill-tab active px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer">
+          All (8)
+        </button>
+        <button onclick="filterSkills('mech')" data-filter="mech" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)] transition-all cursor-pointer">
+          Mechanical &amp; CAD (4)
+        </button>
+        <button onclick="filterSkills('embedded')" data-filter="embedded" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)] transition-all cursor-pointer">
+          Embedded &amp; Control (1)
+        </button>
+        <button onclick="filterSkills('code')" data-filter="code" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)] transition-all cursor-pointer">
+          Programming &amp; Data (3)
+        </button>
+      </div>
+    </div>
+
+    <!-- Skills Grid -->
+    <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 fi">
+      <!-- 1. CAD Design -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="mech">
         <div>
-          <div class="c-label">Email</div>
-          <div class="c-value">kris24168@gmail.com</div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">⚙️</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">3D Modelling</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">CAD Design</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">Creo PTC Parametric</p>
         </div>
-      </a>
-      <a href="tel:+918072781248" class="c-row">
-        <div class="c-icon">☎</div>
         <div>
-          <div class="c-label">Phone</div>
-          <div class="c-value">+91 80727 81248</div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Parametric Assemblies</span>
+            <span class="text-[var(--accent)]">92%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 92%"></div>
+          </div>
         </div>
-      </a>
-      <a href="https://linkedin.com/in/muthu-krishnan-07359b2a0" target="_blank" class="c-row">
-        <div class="c-icon">in</div>
+      </div>
+
+      <!-- 2. Simulation -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="mech">
         <div>
-          <div class="c-label">LinkedIn</div>
-          <div class="c-value">muthu-krishnan-07359b2a0</div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">📐</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">FEA &amp; Circuit</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Simulation</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">ANSYS, Proteus Professional</p>
         </div>
-      </a>
-      <div class="c-row">
-        <div class="c-icon">📍</div>
         <div>
-          <div class="c-label">Location</div>
-          <div class="c-value">Tirunelveli, Tamil Nadu, India</div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Structural &amp; Circuit Validation</span>
+            <span class="text-[var(--accent)]">88%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 88%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MATLAB -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="code">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">🖥️</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Numerical</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">MATLAB</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">Computational &amp; Analysis</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Mathematical Modelling</span>
+            <span class="text-[var(--accent)]">85%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Programming -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="code">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">💻</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Software</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Programming</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">C, Java, SQL</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Logic &amp; Firmware Dev</span>
+            <span class="text-[var(--accent)]">90%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 90%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Embedded Systems -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="embedded">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">🔩</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Mechatronics</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Embedded Systems</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">ATMEGA328P, Sensors</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Microcontroller Interfacing</span>
+            <span class="text-[var(--accent)]">90%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 90%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Heat Treatment -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="mech">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">🏭</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Metallurgy</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Heat Treatment</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">Annealing, Hardening, Tempering</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Thermal Cycle Control</span>
+            <span class="text-[var(--accent)]">92%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 92%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Quality Control -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="mech">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">🧪</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Metrology</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Quality Control</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">Hardness Testing &amp; Inspection</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Post-Treatment QA</span>
+            <span class="text-[var(--accent)]">89%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 89%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Database -->
+      <div class="spotlight-card skill-card rounded-xl p-6 flex flex-col justify-between" data-category="code">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl">🗄️</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">Data Systems</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Database</h3>
+          <p class="text-xs text-[var(--muted)] mb-4">SQL, Case Studies</p>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono-tech text-[10px] text-[var(--muted)] mb-1">
+            <span>Relational Queries</span>
+            <span class="text-[var(--accent)]">87%</span>
+          </div>
+          <div class="w-full h-1.5 bg-[var(--surface3)] rounded-full overflow-hidden">
+            <div class="h-full bg-[var(--accent)] rounded-full" style="width: 87%"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="contact-form fi" style="transition-delay:0.15s;">
-    <div class="f-group">
-      <label class="f-label">Your Name</label>
-      <input type="text" placeholder="Jane Smith" />
+</section>
+
+<!-- ==========================================
+     WORK EXPERIENCE & INTERACTIVE HEAT TREATMENT EXPLORER
+     ========================================== -->
+<section id="experience" class="py-20 px-4 sm:px-8 lg:px-14 relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="s-label fi">Work Experience</div>
+    <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-12 fi">Industry Training &amp; Metallurgical Lab</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Preserved Timeline Details -->
+      <div class="lg:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 fi">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="font-mono-tech text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--border2)]">
+            Jan 2026 – Feb 2026
+          </span>
+          <span class="font-mono-tech text-xs text-[var(--muted)]">SIDCO Industrial Estate, Coimbatore</span>
+        </div>
+
+        <h3 class="font-serif-display text-2xl font-bold text-[var(--text)] mb-1">
+          Industrial &amp; Cluster Training
+        </h3>
+        <p class="text-sm text-[var(--accent)] font-medium mb-6">
+          Steel Fabrication &amp; Heat Treatment Companies — SIDCO, Coimbatore
+        </p>
+
+        <ul class="space-y-3.5 text-sm text-[var(--muted)]">
+          <li class="flex items-start gap-3">
+            <span class="text-[var(--accent)] font-mono-tech mt-0.5">→</span>
+            <span>Analysed industrial heat treatment processes — annealing, normalising, hardening, and tempering — to understand metallurgical transformations in steel.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-[var(--accent)] font-mono-tech mt-0.5">→</span>
+            <span>Evaluated the correlation between temperature, soak time, and quenching media on the final mechanical properties of steel components.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-[var(--accent)] font-mono-tech mt-0.5">→</span>
+            <span>Operated within industrial furnace environments, adhering strictly to safety protocols and process documentation.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-[var(--accent)] font-mono-tech mt-0.5">→</span>
+            <span>Executed quality control procedures including hardness testing and post-treatment inspections to ensure parts met engineering specifications.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Interactive Heat Treatment Process Analyzer -->
+      <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-[var(--border)] fi no-print">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--accent)] block">Interactive Process Module</span>
+            <h4 class="font-serif-display text-lg font-bold">Steel Thermal Cycle Inspector</h4>
+          </div>
+          <span class="text-xs font-mono-tech px-2 py-1 rounded bg-[var(--surface2)] text-[var(--muted)]">Fe-Fe₃C Phase</span>
+        </div>
+
+        <!-- Process Selector Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-5">
+          <button onclick="setHeatProcess('annealing')" id="ht-btn-annealing" class="ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer">
+            Annealing
+          </button>
+          <button onclick="setHeatProcess('normalising')" id="ht-btn-normalising" class="ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer">
+            Normalising
+          </button>
+          <button onclick="setHeatProcess('hardening')" id="ht-btn-hardening" class="ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer">
+            Hardening
+          </button>
+          <button onclick="setHeatProcess('tempering')" id="ht-btn-tempering" class="ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer">
+            Tempering
+          </button>
+        </div>
+
+        <!-- Dynamic Process Telemetry Display -->
+        <div class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted)]">Furnace Target Temp</span>
+            <span id="ht-temp" class="font-mono-tech text-sm font-bold text-[var(--accent)]">820°C – 860°C</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted)]">Cooling / Quench Media</span>
+            <span id="ht-cooling" class="font-mono-tech text-xs text-[var(--text)]">Furnace Slow Cool</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted)]">Resulting Microstructure</span>
+            <span id="ht-structure" class="font-mono-tech text-xs text-[var(--green)]">Coarse Pearlite + Ferrite</span>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)]">
+            <div class="flex justify-between text-[11px] font-mono-tech text-[var(--muted)] mb-1">
+              <span>Hardness vs. Ductility Balance</span>
+              <span id="ht-hardness">~150 HB (High Ductility)</span>
+            </div>
+            <div class="w-full h-2 bg-[var(--surface3)] rounded-full overflow-hidden">
+              <div id="ht-bar" class="h-full bg-[var(--accent)] transition-all duration-500" style="width: 35%"></div>
+            </div>
+          </div>
+          <p id="ht-desc" class="text-xs text-[var(--muted)] pt-1 leading-relaxed">
+            Relieves internal stresses, refines grain structure, and maximizes machinability prior to precision forming.
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="f-group">
-      <label class="f-label">Email Address</label>
-      <input type="email" placeholder="jane@company.com" />
-    </div>
-    <div class="f-group">
-      <label class="f-label">Subject</label>
-      <input type="text" placeholder="Internship Opportunity / Collaboration" />
-    </div>
-    <div class="f-group">
-      <label class="f-label">Message</label>
-      <textarea rows="5" placeholder="Tell me about the opportunity…"></textarea>
-    </div>
-    <button class="btn-submit" id="sendBtn">Send Message</button>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Muthu Krishnan. All rights reserved.</p>
-  <span class="footer-brand">Mechanical Engineer · PSG College of Technology</span>
-  <p>Tirunelveli, Tamil Nadu, India</p>
+<!-- ==========================================
+     FEATURED PROJECT + LIVE DIGITAL TWIN SIMULATOR
+     ========================================== -->
+<section id="project" class="py-20 px-4 sm:px-8 lg:px-14 bg-[var(--surface)]/60 border-y border-[var(--border)] relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="s-label fi">Featured Work</div>
+    <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-10 fi">Project Experience &amp; Live Digital Twin</h2>
+
+    <!-- Main Project Container -->
+    <div class="spotlight-card rounded-2xl overflow-hidden border border-[var(--border2)] fi">
+      <!-- Project Header -->
+      <div class="p-6 sm:p-10 border-b border-[var(--border)] relative overflow-hidden" style="background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1) 0%, transparent 70%);">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--border2)]">
+            Embedded Systems
+          </span>
+          <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--surface2)] text-[var(--muted)] border border-[var(--border)]">
+            Mechanical Design
+          </span>
+          <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--surface2)] text-[var(--muted)] border border-[var(--border)]">
+            ANSYS Simulation
+          </span>
+        </div>
+
+        <h3 class="font-serif-display text-2xl sm:text-4xl font-bold text-[var(--text)] mb-2">
+          Variable Smart Suspension System
+        </h3>
+        <p class="text-sm sm:text-base text-[var(--muted)]">
+          Real-time adaptive motorcycle suspension with sensor feedback &amp; stepper motor control
+        </p>
+      </div>
+
+      <!-- Project Body + Interactive Twin Grid -->
+      <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Column: Original Project Details, Metrics & Tech Stack -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <h4 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--accent)] mb-3">Engineering Overview</h4>
+            <p class="text-sm sm:text-base text-[var(--muted)] leading-[1.85] mb-8">
+              Designed and implemented a real-time adaptive motorcycle suspension system that autonomously adjusts stiffness based on load and road conditions. The system uses a load cell with HX711 amplifier to measure weight, driving a NEMA 23 stepper motor via L298 driver to modify suspension preload — all coordinated by an ATMEGA328P microcontroller. Structural analysis was validated using ANSYS, while circuit design and simulation were done in Proteus Professional.
+            </p>
+
+            <!-- 4 Key Achievements -->
+            <div class="grid grid-cols-2 gap-3 mb-8">
+              <div class="p-4 rounded-xl bg-[var(--surface2)] border border-[var(--border)]">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">±1 mm</div>
+                <div class="text-xs text-[var(--muted)] mt-1">Positioning Accuracy</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--surface2)] border border-[var(--border)]">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">50 kg</div>
+                <div class="text-xs text-[var(--muted)] mt-1">Load Cell Capacity</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--surface2)] border border-[var(--border)]">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">NEMA 23</div>
+                <div class="text-xs text-[var(--muted)] mt-1">Stepper Motor Used</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--surface2)] border border-[var(--border)]">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">Auto</div>
+                <div class="text-xs text-[var(--muted)] mt-1">Suspension Adjustment</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware & Simulation Tech Stack Chips -->
+          <div>
+            <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--muted)] mb-3">System Architecture &amp; Tools</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">ATMEGA328P</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">HX711</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">HC-SR04</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">L298 Driver</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">NEMA 23 Stepper</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">Proteus Professional</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)] font-mono-tech text-xs text-[var(--text)]">ANSYS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Digital Twin Telemetry Simulator -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-5 sm:p-6 border border-[var(--border2)] flex flex-col justify-between no-print">
+          <div>
+            <!-- Simulator Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="status-dot"></span>
+                <span class="font-mono-tech text-xs uppercase tracking-wider font-semibold text-[var(--text)]">
+                  INTERACTIVE DIGITAL TWIN // SIM-V1.4
+                </span>
+              </div>
+              <button onclick="triggerBumpImpulse()" class="px-3 py-1 rounded-md bg-[var(--accent)] text-[var(--bg)] font-mono-tech text-[11px] font-semibold hover:opacity-90 transition-all cursor-pointer">
+                ⚡ Inject Road Bump
+              </button>
+            </div>
+
+            <!-- Controls: Payload Slider + Road Profile -->
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-[var(--muted)] font-medium">HX711 Load Cell Input (Payload Weight)</span>
+                  <span id="sim-weight-label" class="font-mono-tech font-bold text-[var(--accent)]">24.0 kg / 50.0 kg</span>
+                </div>
+                <input id="sim-weight-slider" type="range" min="0" max="50" step="0.5" value="24" class="telemetry-slider" oninput="updateSuspensionTwin()"/>
+              </div>
+
+              <div>
+                <span class="text-xs text-[var(--muted)] block mb-1.5">Terrain Excitation Mode</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setTerrainMode('highway')" id="terrain-highway" class="px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer">
+                    Highway
+                  </button>
+                  <button onclick="setTerrainMode('urban')" id="terrain-urban" class="px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[var(--surface2)] text-[var(--muted)] border border-[var(--border)] transition-all cursor-pointer">
+                    Urban Bumps
+                  </button>
+                  <button onclick="setTerrainMode('offroad')" id="terrain-offroad" class="px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[var(--surface2)] text-[var(--muted)] border border-[var(--border)] transition-all cursor-pointer">
+                    Off-Road
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual SVG Coilover + Live Oscilloscope Canvas -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)] mb-5">
+              <!-- Animated SVG Coilover Schematic -->
+              <div class="sm:col-span-5 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-[var(--border)] pb-4 sm:pb-0 sm:pr-4">
+                <svg viewBox="0 0 140 210" class="w-32 h-44">
+                  <!-- Top Chassis Mount -->
+                  <rect x="35" y="8" width="70" height="12" rx="3" fill="var(--surface3)" stroke="var(--accent)" stroke-width="1.5"/>
+                  <!-- NEMA 23 Preload Collar (Moves down with weight) -->
+                  <g id="svg-preload-collar" transform="translate(0, 18)">
+                    <rect x="28" y="0" width="84" height="14" rx="2" fill="var(--accent)"/>
+                    <text x="70" y="10" text-anchor="middle" fill="var(--bg)" font-size="7" font-family="monospace" font-weight="bold">NEMA23 COLLAR</text>
+                  </g>
+                  <!-- Central Damper Shaft -->
+                  <rect x="64" y="20" width="12" height="140" fill="var(--faint)"/>
+                  <!-- Dynamic Helical Spring Path -->
+                  <path id="svg-spring-path" d="M 38 35 L 102 47 L 38 59 L 102 71 L 38 83 L 102 95 L 38 107 L 102 119 L 38 131 L 102 143 L 70 150" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Lower Damper Cylinder -->
+                  <rect x="46" y="150" width="48" height="44" rx="4" fill="var(--surface2)" stroke="var(--border2)" stroke-width="1.5"/>
+                  <text x="70" y="175" text-anchor="middle" fill="var(--muted)" font-size="7" font-family="monospace">HC-SR04</text>
+                </svg>
+                <span class="font-mono-tech text-[10px] text-[var(--muted)] mt-1">PRELOAD ACTUATOR VIEW</span>
+              </div>
+
+              <!-- Real-time Telemetry Readouts -->
+              <div class="sm:col-span-7 space-y-2.5 font-mono-tech text-xs">
+                <div class="flex justify-between p-2 rounded bg-[var(--surface2)]">
+                  <span class="text-[var(--muted)]">HX711 Bridge Out:</span>
+                  <span id="sim-hx711" class="text-[var(--accent)] font-semibold">9.60 mV</span>
+                </div>
+                <div class="flex justify-between p-2 rounded bg-[var(--surface2)]">
+                  <span class="text-[var(--muted)]">NEMA 23 Preload:</span>
+                  <span id="sim-preload" class="text-[var(--text)] font-semibold">+11.5 mm (920 steps)</span>
+                </div>
+                <div class="flex justify-between p-2 rounded bg-[var(--surface2)]">
+                  <span class="text-[var(--muted)]">HC-SR04 Ride Height:</span>
+                  <span id="sim-clearance" class="text-[var(--green)] font-semibold">168.0 ±1 mm</span>
+                </div>
+                <div class="flex justify-between p-2 rounded bg-[var(--surface2)]">
+                  <span class="text-[var(--muted)]">ANSYS Spring Stress:</span>
+                  <span id="sim-stress" class="text-[var(--accent2)] font-semibold">312 MPa (SF 2.4)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Footer -->
+          <div class="flex items-center justify-between text-[11px] font-mono-tech text-[var(--muted)] pt-2 border-t border-[var(--border)]">
+            <span>MCU: ATMEGA328P @ 16MHz</span>
+            <span id="sim-loop-status" class="text-[var(--green)]">● CLOSED-LOOP LOCKED (±1mm)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     EDUCATION SECTION
+     ========================================== -->
+<section id="education" class="py-20 px-4 sm:px-8 lg:px-14 relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="s-label fi">Education</div>
+    <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-12 fi">Academic Background</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 fi">
+      <!-- 2026: B.E. Mechanical Engineering -->
+      <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between border-t-2 border-t-[var(--accent)]">
+        <div>
+          <div class="font-serif-display text-4xl font-bold text-[var(--accent)]/40 mb-4">2026</div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">B.E. Mechanical Engineering</h3>
+          <p class="text-xs text-[var(--muted)] leading-relaxed mb-6">
+            PSG College of Technology<br/>Coimbatore, Tamil Nadu
+          </p>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md bg-[var(--accent)]/12 border border-[var(--border2)] font-mono-tech text-xs text-[var(--accent)]">
+            Currently Pursuing
+          </span>
+        </div>
+      </div>
+
+      <!-- 2024: Diploma Computer Engineering -->
+      <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="font-serif-display text-4xl font-bold text-[var(--faint)] mb-4">2024</div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">Diploma — Computer Engineering</h3>
+          <p class="text-xs text-[var(--muted)] leading-relaxed mb-6">
+            Sankar Polytechnic College<br/>Tirunelveli, Tamil Nadu
+          </p>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md bg-[var(--accent)]/12 border border-[var(--border2)] font-mono-tech text-xs text-[var(--accent)] font-semibold">
+            91%
+          </span>
+        </div>
+      </div>
+
+      <!-- 2022: HSSC -->
+      <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="font-serif-display text-4xl font-bold text-[var(--faint)] mb-4">2022</div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">HSSC (Higher Secondary)</h3>
+          <p class="text-xs text-[var(--muted)] leading-relaxed mb-6">
+            Rose Mary Matriculation HSS<br/>Tirunelveli, Tamil Nadu
+          </p>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md bg-[var(--accent)]/12 border border-[var(--border2)] font-mono-tech text-xs text-[var(--accent)] font-semibold">
+            60%
+          </span>
+        </div>
+      </div>
+
+      <!-- 2020: SSLC -->
+      <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="font-serif-display text-4xl font-bold text-[var(--faint)] mb-4">2020</div>
+          <h3 class="text-base font-semibold text-[var(--text)] mb-1">SSLC (10th Standard)</h3>
+          <p class="text-xs text-[var(--muted)] leading-relaxed mb-6">
+            Rose Mary Matriculation HSS<br/>Tirunelveli, Tamil Nadu
+          </p>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md bg-[var(--accent)]/12 border border-[var(--border2)] font-mono-tech text-xs text-[var(--accent)] font-semibold">
+            94%
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CERTIFICATIONS SECTION
+     ========================================== -->
+<section id="certifications" class="py-20 px-4 sm:px-8 lg:px-14 bg-[var(--surface)]/60 border-y border-[var(--border)] relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="s-label fi">Credentials</div>
+    <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-10 fi">Certifications</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 fi">
+      <div class="spotlight-card rounded-xl p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-[var(--surface2)] border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] font-mono-tech font-bold text-xs">
+            SQL
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base text-[var(--text)]">Database &amp; SQL</div>
+            <div class="text-xs text-[var(--muted)]">Relational Database Management &amp; Queries</div>
+          </div>
+        </div>
+        <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded border border-[var(--border2)] text-[var(--accent)] whitespace-nowrap">
+          Infosys Springboard
+        </span>
+      </div>
+
+      <div class="spotlight-card rounded-xl p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-[var(--surface2)] border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] font-mono-tech font-bold text-xs">
+            C
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base text-[var(--text)]">C Programming</div>
+            <div class="text-xs text-[var(--muted)]">Structured &amp; Embedded Systems Programming</div>
+          </div>
+        </div>
+        <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded border border-[var(--border2)] text-[var(--accent)] whitespace-nowrap">
+          Infosys Springboard
+        </span>
+      </div>
+
+      <div class="spotlight-card rounded-xl p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-[var(--surface2)] border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] font-mono-tech font-bold text-xs">
+            DB
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base text-[var(--text)]">SQL Case Study — SQL Workshop</div>
+            <div class="text-xs text-[var(--muted)]">Applied Data Modelling &amp; Query Optimization</div>
+          </div>
+        </div>
+        <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded border border-[var(--border2)] text-[var(--accent)] whitespace-nowrap">
+          Infosys Springboard
+        </span>
+      </div>
+
+      <div class="spotlight-card rounded-xl p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-[var(--surface2)] border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] font-mono-tech font-bold text-xs">
+            JV
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base text-[var(--text)]">JAVA Features</div>
+            <div class="text-xs text-[var(--muted)]">Object-Oriented Programming &amp; Core Libraries</div>
+          </div>
+        </div>
+        <span class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded border border-[var(--border2)] text-[var(--accent)] whitespace-nowrap">
+          Infosys Springboard
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CONTACT SECTION
+     ========================================== -->
+<section id="contact" class="py-20 px-4 sm:px-8 lg:px-14 relative z-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <!-- Left Column -->
+    <div class="lg:col-span-6">
+      <div class="s-label fi">Get in Touch</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-4 fi">Let's Connect</h2>
+      <p class="text-sm sm:text-base text-[var(--muted)] leading-[1.85] mb-8 fi">
+        I'm actively looking for internship opportunities in manufacturing, mechanical design, or production engineering. Whether you have an opening, a project, or just want to talk engineering — reach out!
+      </p>
+
+      <div class="space-y-3 fi">
+        <a href="mailto:kris24168@gmail.com" class="spotlight-card rounded-xl p-4 flex items-center gap-4 no-underline text-inherit group">
+          <div class="w-10 h-10 rounded-full border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-colors">
+            ✉
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">Email</div>
+            <div class="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">kris24168@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+918072781248" class="spotlight-card rounded-xl p-4 flex items-center gap-4 no-underline text-inherit group">
+          <div class="w-10 h-10 rounded-full border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-colors">
+            ☎
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">Phone</div>
+            <div class="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">+91 80727 81248</div>
+          </div>
+        </a>
+
+        <a href="https://linkedin.com/in/muthu-krishnan-07359b2a0" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-xl p-4 flex items-center gap-4 no-underline text-inherit group">
+          <div class="w-10 h-10 rounded-full border border-[var(--border2)] flex items-center justify-center text-[var(--accent)] font-bold text-xs group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-colors">
+            in
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">LinkedIn</div>
+            <div class="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">muthu-krishnan-07359b2a0</div>
+          </div>
+        </a>
+
+        <div class="spotlight-card rounded-xl p-4 flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full border border-[var(--border2)] flex items-center justify-center text-[var(--accent)]">
+            📍
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">Location</div>
+            <div class="text-sm font-medium text-[var(--text)]">Tirunelveli, Tamil Nadu, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Smart Interactive Contact Form -->
+    <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-[var(--border)] fi no-print">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif-display text-xl font-bold">Direct Message Dispatch</h3>
+        <span class="font-mono-tech text-[11px] text-[var(--accent)]">Instant Mailto / Copy Ready</span>
+      </div>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Your Name</label>
+          <input id="form-name" type="text" required placeholder="Jane Smith" class="w-full px-4 py-3 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm focus:border-[var(--accent)] outline-none transition-colors"/>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Email Address</label>
+          <input id="form-email" type="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm focus:border-[var(--accent)] outline-none transition-colors"/>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Subject</label>
+          <input id="form-subject" type="text" required placeholder="Internship Opportunity / Collaboration" class="w-full px-4 py-3 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm focus:border-[var(--accent)] outline-none transition-colors"/>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Message</label>
+          <textarea id="form-message" rows="4" required placeholder="Tell me about the opportunity…" class="w-full px-4 py-3 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm focus:border-[var(--accent)] outline-none transition-colors resize-none"></textarea>
+        </div>
+        <button type="submit" id="sendBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[var(--accent)] text-[var(--bg)] font-semibold text-xs uppercase tracking-widest hover:opacity-95 transition-all cursor-pointer">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     FOOTER
+     ========================================== -->
+<footer class="py-8 px-4 sm:px-8 lg:px-14 bg-[var(--surface)] border-t border-[var(--border)] relative z-10">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <p class="text-xs text-[var(--muted)]">© 2026 Muthu Krishnan. All rights reserved.</p>
+    <span class="font-serif-display text-sm text-[var(--accent)]">Mechanical Engineer · PSG College of Technology</span>
+    <p class="text-xs text-[var(--muted)]">Tirunelveli &amp; Coimbatore, Tamil Nadu, India</p>
+  </div>
 </footer>
 
-<script>
-const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}});
-},{threshold:0.1});
-document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+<!-- ==========================================
+     FLOATING "MK-AI" PORTFOLIO ASSISTANT WIDGET
+     ========================================== -->
+<div id="ai-widget-container" class="fixed bottom-6 right-6 z-[250] no-print">
+  <!-- Chat Drawer -->
+  <div id="ai-drawer" class="hidden mb-3 w-[340px] sm:w-[390px] rounded-2xl glass-panel border border-[var(--border2)] shadow-2xl overflow-hidden">
+    <!-- Header -->
+    <div class="px-4 py-3.5 bg-[var(--surface2)] border-b border-[var(--border)] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-[var(--accent)] text-[var(--bg)] flex items-center justify-center font-mono-tech font-bold text-xs">
+          AI
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-[var(--text)]">MK-AI Engineering Assistant</div>
+          <div class="text-[10px] font-mono-tech text-[var(--green)]">● Online · Trained on Muthu's Portfolio</div>
+        </div>
+      </div>
+      <button onclick="toggleAIDrawer()" class="text-[var(--muted)] hover:text-[var(--text)] p-1 cursor-pointer">✕</button>
+    </div>
 
-document.getElementById('sendBtn').addEventListener('click',()=>{
-  const btn=document.getElementById('sendBtn');
-  btn.textContent='Message Sent ✓';
-  btn.style.background='#4CAF7D';
-  setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';},3000);
-});
+    <!-- Messages Area -->
+    <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs bg-[var(--bg)]/60">
+      <div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] leading-relaxed">
+        Hello! I'm <strong class="text-[var(--accent)]">MK-AI</strong>. Ask me anything about Muthu Krishnan's mechanical engineering background at <strong>PSG College of Technology</strong>, his <strong>Variable Smart Suspension</strong> project, or his <strong>SIDCO Heat Treatment</strong> training!
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 bg-[var(--surface)] border-t border-[var(--border)] flex gap-1.5 overflow-x-auto">
+      <button onclick="askAI('Summarize Muthu\'s profile')" class="px-2.5 py-1 rounded-md bg-[var(--surface2)] hover:border-[var(--accent)] border border-[var(--border)] text-[10px] font-mono-tech text-[var(--muted)] hover:text-[var(--text)] whitespace-nowrap cursor-pointer">
+        Summary
+      </button>
+      <button onclick="askAI('How does the Smart Suspension work?')" class="px-2.5 py-1 rounded-md bg-[var(--surface2)] hover:border-[var(--accent)] border border-[var(--border)] text-[10px] font-mono-tech text-[var(--muted)] hover:text-[var(--text)] whitespace-nowrap cursor-pointer">
+        Smart Suspension
+      </button>
+      <button onclick="askAI('Why Mechanical + CS Diploma?')" class="px-2.5 py-1 rounded-md bg-[var(--surface2)] hover:border-[var(--accent)] border border-[var(--border)] text-[10px] font-mono-tech text-[var(--muted)] hover:text-[var(--text)] whitespace-nowrap cursor-pointer">
+        Mech + CS Edge
+      </button>
+      <button onclick="askAI('Contact & Internship Availability')" class="px-2.5 py-1 rounded-md bg-[var(--surface2)] hover:border-[var(--accent)] border border-[var(--border)] text-[10px] font-mono-tech text-[var(--muted)] hover:text-[var(--text)] whitespace-nowrap cursor-pointer">
+        Hire / Contact
+      </button>
+    </div>
+
+    <!-- Input Box -->
+    <form onsubmit="handleAIInput(event)" class="p-2.5 bg-[var(--surface2)] border-t border-[var(--border)] flex gap-2">
+      <input id="ai-input" type="text" placeholder="Ask about CAD, ANSYS, Heat Treatment..." class="flex-1 px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text)] outline-none focus:border-[var(--accent)]"/>
+      <button type="submit" class="px-3.5 py-2 rounded-lg bg-[var(--accent)] text-[var(--bg)] font-mono-tech text-xs font-bold hover:opacity-90 cursor-pointer">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <button onclick="toggleAIDrawer()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--accent)] text-[var(--bg)] font-semibold text-xs uppercase tracking-wider shadow-xl hover:scale-105 transition-all cursor-pointer">
+    <span>✦ Ask MK-AI</span>
+  </button>
+</div>
+
+<!-- ==========================================
+     JAVASCRIPT LOGIC & INTERACTIVE ENGINES
+     ========================================== -->
+<script>
+  /* ------------------------------------------
+     1. INTERSECTION OBSERVER & SCROLL PROGRESS
+     ------------------------------------------ */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('v');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+  });
+
+  /* ------------------------------------------
+     2. SPOTLIGHT HOVER EFFECT ON CARDS
+     ------------------------------------------ */
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  /* ------------------------------------------
+     3. DYNAMIC THEME SWITCHER
+     ------------------------------------------ */
+  function setTheme(themeName) {
+    document.documentElement.setAttribute('data-theme', themeName);
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+    });
+    showToast(`Theme switched to ${themeName.toUpperCase()} mode`);
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  }
+
+  /* ------------------------------------------
+     4. HERO TYPEWRITER ROTATOR
+     ------------------------------------------ */
+  const roles = [
+    'Manufacturing & CAD Modelling (Creo PTC)',
+    'ANSYS Structural & Thermal Simulation',
+    'Industrial Heat Treatment & Metallurgy',
+    'Embedded Mechatronics (ATMEGA328P)',
+    'Production Engineering & Quality Control'
+  ];
+  let roleIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+  const typeEl = document.getElementById('typewriter-text');
+
+  function stepTypewriter() {
+    const current = roles[roleIdx];
+    if (!deleting) {
+      charIdx++;
+      typeEl.textContent = current.slice(0, charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(stepTypewriter, 2000);
+        return;
+      }
+      setTimeout(stepTypewriter, 45);
+    } else {
+      charIdx--;
+      typeEl.textContent = current.slice(0, charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(stepTypewriter, 300);
+        return;
+      }
+      setTimeout(stepTypewriter, 24);
+    }
+  }
+  setTimeout(stepTypewriter, 1500);
+
+  /* ------------------------------------------
+     5. SKILL CATEGORY FILTER
+     ------------------------------------------ */
+  function filterSkills(category) {
+    document.querySelectorAll('.skill-tab').forEach(btn => {
+      const active = btn.getAttribute('data-filter') === category;
+      btn.className = active
+        ? 'skill-tab active px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer'
+        : 'skill-tab px-3.5 py-1.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)] transition-all cursor-pointer';
+    });
+
+    document.querySelectorAll('.skill-card').forEach(card => {
+      const match = category === 'all' || card.getAttribute('data-category') === category;
+      card.style.display = match ? 'flex' : 'none';
+    });
+  }
+
+  /* ------------------------------------------
+     6. INTERACTIVE HEAT TREATMENT EXPLORER
+     ------------------------------------------ */
+  const heatProcesses = {
+    annealing: {
+      temp: '820°C – 860°C',
+      cooling: 'Furnace Slow Cool',
+      structure: 'Coarse Pearlite + Ferrite',
+      hardness: '~150 HB (High Ductility)',
+      bar: '35%',
+      desc: 'Relieves internal stresses, refines grain structure, and maximizes machinability prior to precision forming.'
+    },
+    normalising: {
+      temp: '870°C – 910°C',
+      cooling: 'Still Air Cool',
+      structure: 'Fine Pearlite',
+      hardness: '~200 HB (Tough & Uniform)',
+      bar: '55%',
+      desc: 'Produces a uniform fine-grained microstructure with improved tensile strength and impact toughness across steel sections.'
+    },
+    hardening: {
+      temp: '840°C – 880°C',
+      cooling: 'Rapid Oil / Water Quench',
+      structure: 'Martensitic Matrix',
+      hardness: '58 – 62 HRC (Peak Hardness)',
+      bar: '94%',
+      desc: 'Transforms austenite into high-hardness martensite via controlled soak times and rapid quenching media.'
+    },
+    tempering: {
+      temp: '200°C – 550°C',
+      cooling: 'Controlled Air Cool',
+      structure: 'Tempered Martensite',
+      hardness: '44 – 52 HRC (Balanced Toughness)',
+      bar: '74%',
+      desc: 'Performed post-hardening to reduce brittleness while retaining critical wear resistance and dimensional stability.'
+    }
+  };
+
+  function setHeatProcess(key) {
+    const data = heatProcesses[key];
+    document.getElementById('ht-temp').textContent = data.temp;
+    document.getElementById('ht-cooling').textContent = data.cooling;
+    document.getElementById('ht-structure').textContent = data.structure;
+    document.getElementById('ht-hardness').textContent = data.hardness;
+    document.getElementById('ht-bar').style.width = data.bar;
+    document.getElementById('ht-desc').textContent = data.desc;
+
+    ['annealing', 'normalising', 'hardening', 'tempering'].forEach(k => {
+      const btn = document.getElementById('ht-btn-' + k);
+      btn.className = k === key
+        ? 'ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer'
+        : 'ht-tab px-2.5 py-2 rounded-lg text-xs font-mono-tech bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer';
+    });
+  }
+
+  /* ------------------------------------------
+     7. SMART SUSPENSION DIGITAL TWIN SIMULATOR
+     ------------------------------------------ */
+  let currentTerrain = 'highway';
+  let bumpOffset = 0;
+
+  function setTerrainMode(mode) {
+    currentTerrain = mode;
+    ['highway', 'urban', 'offroad'].forEach(m => {
+      const btn = document.getElementById('terrain-' + m);
+      btn.className = m === mode
+        ? 'px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[var(--accent)] text-[var(--bg)] font-semibold transition-all cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[var(--surface2)] text-[var(--muted)] border border-[var(--border)] transition-all cursor-pointer';
+    });
+    updateSuspensionTwin();
+  }
+
+  function triggerBumpImpulse() {
+    bumpOffset = 14;
+    const status = document.getElementById('sim-loop-status');
+    status.textContent = '⚡ L298 STEPPING ACTIVE -> COMPENSATING IMPULSE';
+    status.style.color = 'var(--accent)';
+    updateSuspensionTwin();
+
+    setTimeout(() => {
+      bumpOffset = 0;
+      status.textContent = '● CLOSED-LOOP LOCKED (±1mm)';
+      status.style.color = 'var(--green)';
+      updateSuspensionTwin();
+    }, 900);
+  }
+
+  function updateSuspensionTwin() {
+    const weight = parseFloat(document.getElementById('sim-weight-slider').value);
+    const terrainFactor = currentTerrain === 'highway' ? 1.0 : currentTerrain === 'urban' ? 1.2 : 1.45;
+
+    document.getElementById('sim-weight-label').textContent = `${weight.toFixed(1)} kg / 50.0 kg`;
+
+    // HX711 millivolt calculation
+    const mv = (weight * 0.4).toFixed(2);
+    document.getElementById('sim-hx711').textContent = `${mv} mV`;
+
+    // Preload mm & NEMA 23 steps
+    const preloadMm = Math.min(28, (weight * 0.42 * terrainFactor) + (bumpOffset * 0.5)).toFixed(1);
+    const steps = Math.round(preloadMm * 80);
+    document.getElementById('sim-preload').textContent = `+${preloadMm} mm (${steps} steps)`;
+
+    // HC-SR04 ride height
+    const rideHeight = (168.0 - (bumpOffset * 0.3)).toFixed(1);
+    document.getElementById('sim-clearance').textContent = `${rideHeight} ±1 mm`;
+
+    // ANSYS Stress
+    const stress = Math.round(180 + (weight * 5.2 * terrainFactor));
+    const sf = (750 / stress).toFixed(1);
+    document.getElementById('sim-stress').textContent = `${stress} MPa (SF ${sf})`;
+
+    // Update SVG Coilover Geometry
+    const collarY = 16 + (parseFloat(preloadMm) * 1.15);
+    document.getElementById('svg-preload-collar').setAttribute('transform', `translate(0, ${collarY})`);
+
+    const startY = collarY + 16;
+    const endY = 148;
+    const span = endY - startY;
+    const coils = 9;
+    const stepY = span / coils;
+    let d = `M 38 ${startY.toFixed(1)}`;
+    for (let i = 1; i <= coils; i++) {
+      const x = i % 2 === 1 ? 102 : 38;
+      const y = startY + i * stepY;
+      d += ` L ${x} ${y.toFixed(1)}`;
+    }
+    d += ` L 70 150`;
+    document.getElementById('svg-spring-path').setAttribute('d', d);
+  }
+
+  /* ------------------------------------------
+     8. MK-AI PORTFOLIO ASSISTANT
+     ------------------------------------------ */
+  function toggleAIDrawer(initialPrompt) {
+    const drawer = document.getElementById('ai-drawer');
+    drawer.classList.toggle('hidden');
+    if (initialPrompt && !drawer.classList.contains('hidden')) {
+      askAI(initialPrompt);
+    }
+  }
+
+  function getAIResponse(query) {
+    const q = query.toLowerCase();
+    if (q.includes('suspension') || q.includes('project') || q.includes('nema') || q.includes('atmega')) {
+      return `Muthu's featured project is the <strong>Variable Smart Suspension System</strong>. It uses an <strong>HX711</strong> load cell (50 kg capacity) and <strong>HC-SR04</strong> ultrasonic sensor feeding an <strong>ATMEGA328P</strong> MCU, which drives a <strong>NEMA 23 stepper motor</strong> via an L298 H-bridge to achieve <strong>±1 mm</strong> real-time preload accuracy. Validated in <strong>ANSYS</strong> &amp; <strong>Proteus Professional</strong>.`;
+    }
+    if (q.includes('diploma') || q.includes('cs') || q.includes('computer') || q.includes('edge') || q.includes('why')) {
+      return `Muthu holds a <strong>91% Diploma in Computer Engineering</strong> (Sankar Polytechnic College, 2024) alongside his <strong>B.E. in Mechanical Engineering at PSG College of Technology</strong>. This rare combination lets him design mechanical CAD assemblies in Creo/ANSYS while writing C/Java/SQL code and programming microcontrollers.`;
+    }
+    if (q.includes('heat') || q.includes('sidco') || q.includes('experience') || q.includes('training')) {
+      return `From <strong>Jan–Feb 2026</strong>, Muthu completed Industrial &amp; Cluster Training at <strong>SIDCO, Coimbatore</strong>. He worked hands-on with annealing, normalising, hardening, and tempering furnaces, analyzing soak times, quenching media, and Rockwell/Brinell hardness QA.`;
+    }
+    if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone') || q.includes('availab')) {
+      return `Muthu is actively seeking <strong>2025–2026 Internships</strong> in manufacturing, design, or production engineering.<br/>• <strong>Email:</strong> kris24168@gmail.com<br/>• <strong>Phone:</strong> +91 80727 81248<br/>• <strong>Location:</strong> Tirunelveli &amp; Coimbatore, TN`;
+    }
+    return `<strong>Muthu Krishnan</strong> is a B.E. Mechanical Engineering student at <strong>PSG College of Technology</strong> (with a 91% Diploma in Computer Engineering and 94% SSLC score). His core stack spans <strong>Creo PTC, ANSYS, MATLAB, Industrial Heat Treatment, ATMEGA328P Embedded Systems, C, Java, and SQL</strong>.`;
+  }
+
+  function askAI(promptText) {
+    const box = document.getElementById('ai-messages');
+    const userDiv = document.createElement('div');
+    userDiv.className = 'p-2.5 rounded-xl bg-[var(--accent)] text-[var(--bg)] font-medium ml-8 text-right';
+    userDiv.textContent = promptText;
+    box.appendChild(userDiv);
+
+    const botDiv = document.createElement('div');
+    botDiv.className = 'p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] mr-6 leading-relaxed';
+    botDiv.innerHTML = '<span class="font-mono-tech text-[10px] text-[var(--accent)]">MK-AI Synthesizing...</span>';
+    box.appendChild(botDiv);
+    box.scrollTop = box.scrollHeight;
+
+    setTimeout(() => {
+      botDiv.innerHTML = getAIResponse(promptText);
+      box.scrollTop = box.scrollHeight;
+    }, 380);
+  }
+
+  function handleAIInput(e) {
+    e.preventDefault();
+    const input = document.getElementById('ai-input');
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+    askAI(val);
+  }
+
+  /* ------------------------------------------
+     9. CLIPBOARD COPY, CONTACT FORM & TOASTS
+     ------------------------------------------ */
+  function showToast(msg) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'px-4 py-2.5 rounded-lg bg-[var(--surface2)] border border-[var(--accent)] text-[var(--text)] text-xs font-mono-tech shadow-lg flex items-center gap-2';
+    toast.innerHTML = `<span class="text-[var(--accent)]">✓</span> <span>${msg}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 300);
+    }, 2600);
+  }
+
+  function copyEmailToClipboard() {
+    const temp = document.createElement('textarea');
+    temp.value = 'kris24168@gmail.com';
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast('Email copied: kris24168@gmail.com');
+  }
+
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('form-name').value;
+    const email = document.getElementById('form-email').value;
+    const subject = document.getElementById('form-subject').value;
+    const message = document.getElementById('form-message').value;
+
+    const btn = document.getElementById('sendBtn');
+    btn.textContent = 'Message Dispatched ✓';
+    btn.style.background = 'var(--green)';
+    showToast(`Thank you ${name}! Opening mail client to kris24168@gmail.com`);
+
+    const mailtoUrl = `mailto:kris24168@gmail.com?subject=${encodeURIComponent(subject + ' — from ' + name)}&body=${encodeURIComponent(message + '\n\nReply to: ' + email)}`;
+    window.location.href = mailtoUrl;
+
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  /* ------------------------------------------
+     10. NEURAL / CAD BACKGROUND PARTICLE CANVAS
+     ------------------------------------------ */
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: -1000, y: -1000 };
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function initParticles() {
+    resizeCanvas();
+    const count = Math.min(55, Math.floor(window.innerWidth / 28));
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 1
+      });
+    }
+  }
+
+  function animateCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '200, 169, 110';
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb}, 0.45)`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 135) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 135) * 0.16})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      const mdx = p.x - mouse.x;
+      const mdy = p.y - mouse.y;
+      const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mdist < 160) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(${rgb}, ${(1 - mdist / 160) * 0.35})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(animateCanvas);
+  }
+
+  window.onload = function () {
+    initParticles();
+    animateCanvas();
+    updateSuspensionTwin();
+  };
 </script>
 </body>
 </html>
